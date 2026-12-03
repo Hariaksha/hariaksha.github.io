@@ -1,0 +1,148 @@
+/* ── Quotes page ── */
+.quotes-page { max-width: 760px; }
+
+.quotes-intro {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin: -1.2rem 0 1.6rem;
+}
+
+.quotes-tools {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.4rem;
+}
+.quotes-search {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 0.8rem;
+  background: var(--bg);
+  transition: border-color 0.2s;
+}
+.quotes-search:focus-within { border-color: var(--accent); }
+.quotes-search i { font-size: 0.78rem; color: var(--muted); }
+.quotes-search input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: 400 0.88rem var(--sans);
+  padding: 0.6rem 0;
+}
+.quotes-random {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.55rem 0.95rem;
+  font: 500 0.8rem var(--sans);
+  color: var(--muted);
+  cursor: var(--cursor-pointer);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.quotes-random:hover,
+.quotes-random:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+.quotes-empty {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--muted);
+  margin: 1rem 0;
+}
+
+/* Book index */
+.quotes-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-bottom: 2rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.quotes-index a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.quotes-index a span {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+.quotes-index a:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+/* Books */
+.quote-book {
+  padding: 2.4rem 0 1rem;
+  scroll-margin-top: 1.5rem;
+}
+.quote-book-head { margin-bottom: 1.4rem; }
+.quote-book-head h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.55rem;
+  line-height: 1.25;
+}
+.quote-book-head p {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 0.35rem;
+}
+
+/* Quotes */
+.quote {
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  line-height: 1.6;
+  border-left: 2px solid var(--accent-border);
+  padding: 0.2rem 0 0.2rem 1.3rem;
+  margin: 0 0 1.6rem;
+  scroll-margin-top: 30vh;
+  transition: border-color 0.3s, background 0.6s;
+}
+.quote p + p { margin-top: 0.7rem; }
+.quote:hover { border-left-color: var(--accent); }
+.quote.is-picked {
+  border-left-color: var(--coral);
+  background: var(--coral-light);
+}
+.quote mark {
+  background: var(--accent-light);
+  color: inherit;
+  border-radius: 2px;
+}
+
+[hidden] { display: none !important; }
+
+@media (max-width: 660px) {
+  .quote { font-size: 1.04rem; padding-left: 1rem; }
+  .quote-book-head h2 { font-size: 1.35rem; }
+}

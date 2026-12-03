@@ -1,0 +1,54 @@
+---
+layout: default
+title: "Quotes | Hari Gunda"
+description: "Passages I've highlighted in books I've read."
+---
+{% comment %}
+  Generated data: _data/quotes.json comes from build_quotes.py in the kindle
+  repo. Regenerate it there instead of editing it by hand.
+{% endcomment %}
+{% assign books = site.data.quotes %}
+{% assign total = 0 %}{% for b in books %}{% assign total = total | plus: b.quotes.size %}{% endfor %}
+
+<link rel="stylesheet" href="/quotes/quotes.css">
+
+<section id="quotes" class="quotes-page">
+  <p class="section-label">Quotes</p>
+
+  <p class="quotes-intro">
+    Passages I've highlighted while reading: {{ total }} from {{ books.size }} books, speeches and more, newest first.
+  </p>
+
+  <div class="quotes-tools">
+    <label class="quotes-search">
+      <i class="fas fa-search" aria-hidden="true"></i>
+      <input type="search" id="quotes-filter" placeholder="Search quotes, books or authors" aria-label="Search quotes, books or authors" autocomplete="off">
+    </label>
+    <button type="button" class="quotes-random" id="quotes-random">
+      <i class="fas fa-shuffle" aria-hidden="true"></i> Random quote
+    </button>
+  </div>
+  <p class="quotes-empty" id="quotes-empty" hidden>No quotes match that search.</p>
+
+  <nav class="quotes-index" aria-label="Books">
+    {% for b in books %}
+    <a href="#{{ b.slug }}" data-book="{{ b.slug }}">{{ b.title | split: ": " | first }}<span>{{ b.quotes.size }}</span></a>
+    {% endfor %}
+  </nav>
+
+  {% for b in books %}
+  <article class="quote-book" id="{{ b.slug }}">
+    <header class="quote-book-head">
+      <h2>{{ b.title }}</h2>
+      <p>{{ b.author }}</p>
+    </header>
+    {% for q in b.quotes %}
+    <blockquote class="quote">
+      {% for p in q %}<p>{{ p | escape }}</p>{% endfor %}
+    </blockquote>
+    {% endfor %}
+  </article>
+  {% endfor %}
+</section>
+
+<script src="/quotes/quotes.js"></script>
