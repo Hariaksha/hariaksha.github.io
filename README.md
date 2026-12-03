@@ -14,6 +14,9 @@ A multi-page portfolio built with Jekyll, presenting research, experience, educa
 - **Education** — degrees, GPA, minors, concentrations, and relevant coursework
 - **Featured** — conference presentations, datasets, press coverage, and podcast appearances
 - **Contact** — calendar booking links and a direct-message form (no email address exposed on the page)
+- **Beyond Work** — a hub for non-professional pages, linked at the bottom of the sidebar below a divider:
+  - **Photos** — an interactive globe of travel photos (`_data/photos.yml`, `_data/photo_places.yml`)
+  - **Quotes** — book highlights with search and a random-quote button
 
 ## Tech Stack
 
@@ -49,6 +52,13 @@ hariaksha.github.io/
 ├── awards/index.html
 ├── featured/index.html
 ├── contact/index.html
+├── beyond-work/index.html    # Hub linking Photos and Quotes (sidebar shows it as active on all three)
+├── photos/                   # Globe page, its CSS/JS, and vendored globe library
+├── quotes/                   # Quotes page, its CSS and search/random JS
+├── _data/
+│   ├── photos.yml             # One line per photo
+│   ├── photo_places.yml       # One entry per globe pin
+│   └── quotes.json            # GENERATED, do not edit (see "Updating quotes" below)
 ├── styles.css               # All styling, including dark mode and responsive layout
 ├── scripts.js                # Dark mode toggle, modals, experience filter, contact form submit
 ├── sitemap.xml               # SEO sitemap
@@ -98,9 +108,20 @@ tectonic CV.tex
 
 This also happens automatically once a day via `.github/workflows/rebuild-cv.yml`, and on every push that touches `CV.tex`.
 
+## Updating quotes
+
+`_data/quotes.json` is generated from `My Clippings.txt` in the private
+[kindle](https://github.com/Hariaksha/kindle) repo. Edit the clippings there, then from that repo run:
+
+```bash
+python3 build_quotes.py --site ../hariaksha.github.io
+```
+
+and commit and push both repos. Never edit `quotes.json` by hand.
+
 ## Deployment
 
-The site is deployed automatically via **GitHub Pages**, which builds Jekyll natively on push to the default branch. The custom domain is configured in `CNAME` and DNS.
+The site is deployed automatically via **GitHub Pages**, which builds Jekyll natively on push to the default branch (`redesign`). The custom domain is configured in `CNAME` and DNS.
 
 ## Contact
 
