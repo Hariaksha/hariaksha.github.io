@@ -195,6 +195,17 @@ a:hover { text-decoration: underline; }
 }
 .sb-nav a:hover, .sb-nav a.active { color: var(--accent); text-decoration: none; }
 .sb-nav a.active { border-left-color: var(--accent); }
+.sb-nav a.sb-nav-beyond { margin-top: 0.7rem; padding-top: 0.9rem; border-top: 1px solid var(--border); }
+.sb-nav a.sb-nav-beyond.active { border-left-color: var(--accent); }
+
+/* Link back to the Beyond Work hub, on Photos and Quotes */
+.back-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.74rem; font-weight: 500; color: var(--muted);
+    margin-bottom: 1.2rem; text-decoration: none; transition: color .2s;
+}
+.back-link:hover { color: var(--accent); text-decoration: none; }
+.back-link i { font-size: 0.66rem; }
 
 .sb-cta {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
@@ -548,6 +559,7 @@ footer a:hover { color: var(--accent); }
     .sb-divider { display: none; }
     .sb-nav { flex-direction: row; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin-bottom: 0; }
     .sb-nav a { padding: 0.2rem 0; margin-left: 0; }
+    .sb-nav a.sb-nav-beyond { margin-top: 0; padding-top: 0.2rem; border-top: 0; }
     .sb-cta, .sb-theme-toggle { margin-bottom: 0; }
     .sb-footer { display: none; }
 }

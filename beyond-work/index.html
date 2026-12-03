@@ -1,0 +1,133 @@
+---
+layout: default
+title: "Beyond Work | Hari Gunda"
+description: "Photos from my travels and passages from books I've read."
+---
+{% assign quote_total = 0 %}{% for b in site.data.quotes %}{% assign quote_total = quote_total | plus: b.quotes.size %}{% endfor %}
+{% assign place_total = site.data.photo_places | size %}
+{% assign photo_total = site.data.photos | size %}
+
+<section id="beyond-work" class="bw-page">
+  <p class="section-label">Beyond Work</p>
+  <p class="bw-intro">A few things I keep outside of research.</p>
+
+  <div class="bw-grid">
+    <a class="bw-card" href="/photos/">
+      <div class="bw-thumb">
+        <img src="/assets/photos/thumb/berlin-2025-07-18-1.jpg" alt="The Brandenburg Gate in Berlin" loading="lazy">
+      </div>
+      <div class="bw-body">
+        <h2>Photos</h2>
+        <p>{{ photo_total }} photos from {{ place_total }} places, pinned on an interactive globe.</p>
+        <span class="bw-go">Explore the globe <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+      </div>
+    </a>
+
+    <a class="bw-card" href="/quotes/">
+      <figure class="bw-quote">
+        <blockquote id="bw-quote-text">The world breaks everyone and afterward many are strong at the broken places.</blockquote>
+        <figcaption id="bw-quote-src">A Farewell to Arms</figcaption>
+      </figure>
+      <div class="bw-body">
+        <h2>Quotes</h2>
+        <p>{{ quote_total }} passages I've highlighted from {{ site.data.quotes.size }} books, speeches and more.</p>
+        <span class="bw-go">Read the quotes <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+      </div>
+    </a>
+  </div>
+</section>
+
+{% comment %} Short quotes only, so the preview card stays a tidy size. {% endcomment %}
+<script>
+  (function () {
+    var pool = [{% for b in site.data.quotes %}{% for q in b.quotes %}{% if q.size == 1 %}{% assign len = q[0] | size %}{% if len < 170 %}[{{ q[0] | jsonify }}, {{ b.title | split: ": " | first | jsonify }}],{% endif %}{% endif %}{% endfor %}{% endfor %}];
+    if (!pool.length) return;
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    document.getElementById('bw-quote-text').textContent = pick[0];
+    document.getElementById('bw-quote-src').textContent = pick[1];
+  })();
+</script>
+
+<style>
+  .bw-page { max-width: 820px; }
+  .bw-intro {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin: -1.2rem 0 2rem;
+  }
+  .bw-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.4rem;
+  }
+  .bw-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    color: var(--text);
+    text-decoration: none;
+    background: var(--bg);
+    transition: border-color 0.2s, transform 0.2s, background 0.2s;
+  }
+  .bw-card:hover,
+  .bw-card:focus-visible {
+    border-color: var(--accent-border);
+    background: var(--bg-alt);
+    text-decoration: none;
+    transform: translateY(-2px);
+  }
+  .bw-thumb, .bw-quote { height: 190px; }
+  .bw-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .bw-quote {
+    margin: 0;
+    padding: 1.4rem 1.5rem;
+    background: var(--accent-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.7rem;
+  }
+  .bw-quote blockquote {
+    font-family: var(--serif);
+    font-size: 1.12rem;
+    line-height: 1.45;
+    font-style: italic;
+  }
+  .bw-quote blockquote::before { content: "\201C"; }
+  .bw-quote blockquote::after { content: "\201D"; }
+  .bw-quote figcaption {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .bw-body { padding: 1.2rem 1.5rem 1.4rem; }
+  .bw-body h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.45rem;
+    margin-bottom: 0.35rem;
+  }
+  .bw-body p {
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-bottom: 0.9rem;
+  }
+  .bw-go {
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .bw-go i { font-size: 0.68rem; margin-left: 0.2rem; transition: transform 0.2s; }
+  .bw-card:hover .bw-go i { transform: translateX(3px); }
+</style>
