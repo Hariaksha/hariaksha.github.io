@@ -31,14 +31,10 @@
   \textsc{#3}\hfill #4
 }
 
-\newcommand{\projitem}[5]{%
-  \noindent\textbf{#1}\hfill#4\\[1pt]
-  \textsc{#2}\hfill\textit{#5}
-  \begin{itemize}[leftmargin=1.5em, topsep=4pt, partopsep=0pt, itemsep=0pt]
-    \item #3
-  \end{itemize}
-  \vspace{6pt}
-}
+\newcommand{\roleitem}[2]{\noindent#1\hfill#2\par\nopagebreak}
+\newenvironment{rolelist}
+  {\begin{itemize}[leftmargin=1.5em, topsep=3pt, partopsep=0pt, itemsep=4pt]}
+  {\end{itemize}\vspace{2pt}}
 
 %-------------------------------------------------------------------------------
 %-------------------------------------------------------------------------------
@@ -82,14 +78,43 @@
   \item Relevant Coursework: Issues in Global Governance, Environmental Decision-Making, International Social Work, American Public Policy
   \item GPA: 4.00/4.00
 \end{itemize}
-\section*{EXPERIENCE}
+\section*{RESEARCH EXPERIENCE}
 
-\empitem{\textbf{Research Assistant}, UA Culverhouse College of Business}{01/2024 -- Present}
-\empitem{\textbf{Research Assistant}, The University of Chicago}{06/2026 -- 07/2026}
-\empitem{\textbf{Visiting Researcher}, Paderborn Research Center for Sustainable Economy}{05/2025 - 08/2025}
-\empitem{\textbf{Data Scientist}, Planet Indonesia International}{12/2024 - 04/2025}
-\empitem{\textbf{Research Assistant}, UA Digital Forensics and Cyber Security Lab}{08/2023 - 12/2023}
-\empitem{\textbf{Data Scientist}, Alabama Department of Public Health Center for Health Statistics}{05/2023 - 06/2023}
+\roleitem{\textbf{Researcher}, The University of Alabama}{08/2025 -- Present}
+\begin{rolelist}
+  \item \textit{\href{https://github.com/Hariaksha/smoke-and-strife/blob/main/paper/main.pdf}{Smoke and Strife: Fire Exposure and Social Conflict in Indonesia}}\\
+  Single-authored \(\cdot\) Working Paper
+  \item \textit{\href{https://github.com/Hariaksha/reading-the-storm/blob/main/paper/main.pdf}{Reading the Storm: Media Attribution of United States Climate Disasters, A Long Panel}}\\
+  Co-author with Dr. Michael Price, Dr. Angela Doku, and Dr. John List \(\cdot\) Working Paper
+\end{rolelist}
+
+\roleitem{\textbf{Research Assistant}, UA Culverhouse College of Business}{01/2024 -- Present}
+\begin{rolelist}
+  \item \textit{\href{https://github.com/hariaksha/charity-research}{Impact of Mission Statement Linguistic Features on Nonprofit Revenues}}\\
+  With Dr. Michael Price \(\cdot\) Completed
+\end{rolelist}
+
+\roleitem{\textbf{Research Assistant}, The University of Chicago}{06/2026 -- 07/2026}
+\begin{rolelist}
+  \item Design and implementation of several field experiments in applied economics\\
+  Research Assistant to Dr. John List and Franco Albino
+\end{rolelist}
+
+\roleitem{\textbf{Visiting Researcher}, Paderborn Research Center for Sustainable Economy}{05/2025 -- 08/2025}
+\begin{rolelist}
+  \item \textit{\href{https://github.com/hariaksha/gdpr}{The Effects of GDPR on Firm Behavior and Innovation}}\\
+  With Dr. Martin Kesternich and Dr. Michael Price \(\cdot\) Completed
+\end{rolelist}
+
+\roleitem{\textbf{Data Scientist}, Planet Indonesia International}{12/2024 -- 04/2025}
+\begin{rolelist}
+  \item \textit{Marine Environmental Risk Assessments for Indonesian Provinces}\\
+  With Adam Miller \(\cdot\) Completed
+\end{rolelist}
+
+\empitem{\textbf{Research Assistant}, UA Digital Forensics and Cyber Security Lab}{08/2023 -- 12/2023}
+\vspace{4pt}
+\empitem{\textbf{Data Scientist}, Alabama Dept. of Public Health Center for Health Statistics}{05/2023 -- 06/2023}
 
 \section*{HONORS AND AWARDS}
 
@@ -151,38 +176,6 @@
 \empitem{\textbf{Cybersecurity Foundations Specialization}, InfoSEC}{05/2023}
 \empitem{\textbf{Python Essential Training}, LinkedIn Learning}{11/2022}
 
-
-\section*{PROJECTS}
-
-\projitem{The University of Alabama}
-  {Sole Author and Principal Investigator}
-  {\href{https://github.com/Hariaksha/smoke-and-strife/blob/main/paper/main.pdf}{Smoke and Strife: Fire Exposure and Social Conflict in Indonesia}}
-  {11/2025 -- Present}
-  {Working Paper}
-
-\projitem{University of Chicago, University of Alabama, University of Toronto}
-  {Co-Author with Dr. Michael Price, Dr. Angela Doku, and Dr. John List}
-  {\href{https://github.com/Hariaksha/reading-the-storm/blob/main/paper/main.pdf}{Reading the Storm: Media Attribution of United States Climate Disasters, A Long Panel}}
-  {10/2025 -- Present}
-  {Working Paper}
-
-\projitem{The University of Alabama}
-  {Research Assistant to Dr. Michael Price}
-  {Impact of Mission Statement Linguistic Features on Nonprofit Revenues}
-  {01/2024 -- 05/2024}
-  {Completed}
-
-\projitem{ZEW Mannheim, The University of Alabama}
-  {Research Assistant to Dr. Martin Kesternich and Dr. Michael Price}
-  {The Effects of GDPR on Firm Behavior and Innovation}
-  {05/2025 -- 08/2025}
-  {Completed}
-
-\projitem{Planet Indonesia International}
-  {Data Scientist with Adam Miller}
-  {Marine Environmental Risk Assessments for Indonesian Provinces}
-  {12/2024 -- 04/2025}
-  {Completed}
 
 \section*{EXTRACURRICULARS AND AFFILIATIONS}
 \empitem{\textbf{Research Ambassador}, UA Office of Undergraduate Research}{08/2026 -- 05/2027}
