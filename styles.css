@@ -656,6 +656,11 @@ footer a:hover { color: var(--accent); }
     background: #EDE9FE;
     color: #5B21B6;
 }
+.conf-badge-accepted {
+    background: var(--surface-2, #F1F1F1);
+    color: var(--muted);
+    border: 1px solid var(--border, #DDD);
+}
 .conf-paper-title {
     font-size: 0.75rem;
     color: var(--muted);
