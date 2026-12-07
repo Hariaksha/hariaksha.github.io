@@ -1,5 +1,25 @@
 [
  {
+  "title": "On the Road",
+  "author": "Jack Kerouac",
+  "slug": "on-the-road",
+  "quotes": [
+   [
+    "The only people for me are the mad ones, the ones who are mad to live, mad to talk, mad to be saved, desirous of everything at the same time, the ones who never yawn or say a commonplace thing, but burn, burn, burn like fabulous yellow roman candles exploding like spiders across the stars."
+   ]
+  ]
+ },
+ {
+  "title": "Anna Karenina",
+  "author": "Leo Tolstoy",
+  "slug": "anna-karenina",
+  "quotes": [
+   [
+    "I think... if it is true that there are as many minds as there are heads, then there are as many kinds of love as there are hearts."
+   ]
+  ]
+ },
+ {
   "title": "Nobel Peace Prize Lecture, 1950",
   "author": "Ralph Bunche",
   "slug": "nobel-peace-prize-lecture-1950",
